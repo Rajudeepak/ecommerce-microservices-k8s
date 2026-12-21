@@ -1,0 +1,3 @@
+# Ignore real secrets and local env files
+.env
+**/secret.yaml

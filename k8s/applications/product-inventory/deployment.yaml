@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-inventory
+  namespace: ecommerce-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: product-inventory
+  template:
+    metadata:
+      labels:
+        app: product-inventory
+    spec:
+      containers:
+        - name: product-inventory
+          image: rslim087/product-inventory:latest
+          ports:
+            - containerPort: 3002
+          envFrom:
+            - configMapRef:
+                name: product-inventory-config
+            - configMapRef:
+                name: postgres-inventory-config
+            - secretRef:
+                name: postgres-inventory-secret

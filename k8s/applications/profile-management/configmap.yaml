@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: profile-management-config
+  namespace: ecommerce-platform
+data:
+  MYSQL_HOST: mysql-profile-management
+  MYSQL_PORT: "3306"
+  MYSQL_DATABASE: profile_management

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-shipping
+  namespace: ecommerce-platform
+spec:
+  type: ClusterIP
+  selector:
+    app: mongodb-shipping
+  ports:
+    - port: 27017
+      targetPort: 27017

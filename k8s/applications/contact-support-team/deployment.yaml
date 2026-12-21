@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contact-support-team
+  namespace: ecommerce-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: contact-support-team
+  template:
+    metadata:
+      labels:
+        app: contact-support-team
+    spec:
+      containers:
+        - name: contact-support-team
+          image: rslim087/contact-support-team:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: contact-support-team-config

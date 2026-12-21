@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-inventory-config
+  namespace: ecommerce-platform
+data:
+  POSTGRES_DB: product_inventory

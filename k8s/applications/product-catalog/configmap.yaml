@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: product-catalog-config
+  namespace: ecommerce-platform
+data:
+  MONGODB_HOST: mongodb-catalog
+  MONGODB_PORT: "27017"
+  MONGODB_DATABASE: product_catalog

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipping-and-handling
+  namespace: ecommerce-platform
+spec:
+  type: ClusterIP
+  selector:
+    app: shipping-and-handling
+  ports:
+    - port: 8080
+      targetPort: 8080

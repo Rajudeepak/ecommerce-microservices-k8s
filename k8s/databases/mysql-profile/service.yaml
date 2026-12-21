@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-profile-management
+  namespace: ecommerce-platform
+spec:
+  selector:
+    app: mysql-profile-management
+
+  ports:
+    - port: 3306
+      targetPort: 3306
+
+  type: ClusterIP

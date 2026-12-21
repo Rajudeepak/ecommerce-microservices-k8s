@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-profile-config
+  namespace: ecommerce-platform
+data:
+  MYSQL_DATABASE: profile_management
