@@ -4,21 +4,23 @@ A multi-tier e-commerce platform deployed on **Kubernetes (Minikube)** using pre
 
 ## Architecture
 
-  [ Browser ]
-       │  http://localhost:4000 (kubectl port-forward)
-       ▼
-  ecommerce-ui (port 4000)
-   ├── :3003 ──► profile-management    ── :3306  ──► mysql-profile-management
-   ├── :3001 ──► product-catalog       ── :27017 ──► mongodb-product-catalog
-   ├── :3002 ──► product-inventory     ── :5432  ──► postgres-product-inventory
-   ├── :9090 ──► order-management      ── :27017 ──► mongodb-order-management
-   ├── :8080 ──► shipping-and-handling ── :27017 ──► mongodb-shipping
-   └── :8000 ──► contact-support-team  ── :27017 ──► mongodb-contact-support-team
+```text
+[ Browser ]
+     │  http://localhost:4000 (kubectl port-forward)
+     ▼
+ecommerce-ui (port 4000)
+ ├── :3003 ──► profile-management    ── :3306  ──► mysql-profile-management
+ ├── :3001 ──► product-catalog       ── :27017 ──► mongodb-product-catalog
+ ├── :3002 ──► product-inventory     ── :5432  ──► postgres-product-inventory
+ ├── :9090 ──► order-management      ── :27017 ──► mongodb-order-management
+ ├── :8080 ──► shipping-and-handling ── :27017 ──► mongodb-shipping
+ └── :8000 ──► contact-support-team  ── :27017 ──► mongodb-contact-support-team
 
-  order-management also calls:
-   • product-inventory (:3002)
-   • product-catalog (:3001)
-   • shipping-and-handling (:8080)
+order-management also calls:
+ • product-inventory (:3002)
+ • product-catalog (:3001)
+ • shipping-and-handling (:8080)
+ ```
 
 ## Services & Databases
 
@@ -34,23 +36,72 @@ A multi-tier e-commerce platform deployed on **Kubernetes (Minikube)** using pre
 
 ## Project Structure
 
-  k8s/
-  ├── namespace.yaml
-  ├── applications/
-  │   ├── contact-support-team/
-  │   ├── ecommerce-ui/
-  │   ├── order-management/
-  │   ├── product-catalog/
-  │   ├── product-inventory/
-  │   ├── profile-management/
-  │   └── shipping-and-handling/
-  └── databases/
-      ├── mongodb-catalog/
-      ├── mongodb-contact/
-      ├── mongodb-order/
-      ├── mongodb-shipping/
-      ├── mysql-profile/
-      └── postgres-inventory/
+```text
+ecommerce-microservices-k8s/
+├── .gitignore
+├── README.md
+└── k8s/
+    ├── namespace.yaml
+    ├── applications/
+    │   ├── contact-support-team/
+    │   │   ├── configmap.yaml
+    │   │   ├── deployment.yaml
+    │   │   └── service.yaml
+    │   ├── ecommerce-ui/
+    │   │   ├── configmap.yaml
+    │   │   ├── deployment.yaml
+    │   │   └── service.yaml
+    │   ├── order-management/
+    │   │   ├── configmap.yaml
+    │   │   ├── deployment.yaml
+    │   │   └── service.yaml
+    │   ├── product-catalog/
+    │   │   ├── configmap.yaml
+    │   │   ├── deployment.yaml
+    │   │   └── service.yaml
+    │   ├── product-inventory/
+    │   │   ├── configmap.yaml
+    │   │   ├── deployment.yaml
+    │   │   └── service.yaml
+    │   ├── profile-management/
+    │   │   ├── configmap.yaml
+    │   │   ├── deployment.yaml
+    │   │   ├── secret.yaml          # Excluded via .gitignore
+    │   │   └── service.yaml
+    │   └── shipping-and-handling/
+    │       ├── configmap.yaml
+    │       ├── deployment.yaml
+    │       └── service.yaml
+    └── databases/
+        ├── mongodb-catalog/
+        │   ├── deployment.yaml
+        │   ├── pvc.yaml
+        │   └── service.yaml
+        ├── mongodb-contact/
+        │   ├── deployment.yaml
+        │   ├── pvc.yaml
+        │   └── service.yaml
+        ├── mongodb-order/
+        │   ├── deployment.yaml
+        │   ├── pvc.yaml
+        │   └── service.yaml
+        ├── mongodb-shipping/
+        │   ├── deployment.yaml
+        │   ├── pvc.yaml
+        │   └── service.yaml
+        ├── mysql-profile/
+        │   ├── configmap.yaml
+        │   ├── deployment.yaml
+        │   ├── pvc.yaml
+        │   ├── secret.yaml          # Excluded via .gitignore
+        │   └── service.yaml
+        └── postgres-inventory/
+            ├── configmap.yaml
+            ├── deployment.yaml
+            ├── pvc.yaml
+            ├── secret.yaml          # Excluded via .gitignore
+            └── service.yaml
+```
 
 ## Prerequisites
 
